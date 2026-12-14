@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07021a">
+<title>Mythik – l’appli Android qui motive vos enfants, pensée pour les parents</title>
+<meta name="description" content="Mythik est une appli Android pour les parents : vous validez les tâches, vos enfants gagnent des étoiles et des niveaux et font évoluer leur compagnon. Gratuit, Premium à 2,99 €/mois. Liste d’attente ouverte.">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Orbitron;font-weight:700;font-display:swap;src:url(fonts/orbitron-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Orbitron;font-weight:900;font-display:swap;src:url(fonts/orbitron-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:500;font-display:swap;src:url(fonts/rajdhani-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(fonts/rajdhani-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(fonts/rajdhani-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(fonts/bangers-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(fonts/press-start-2p-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+
+:root{color-scheme:dark;--bg:#07021a;--bg2:#0d0630;--ink:#f2eaff;--mute:#b7aadb;--pink:#ff2bd6;--vio:#8b5bff;--cy:#2ee6ff;--gold:#ffd84a;--line:rgba(190,150,255,.22);--grad:linear-gradient(100deg,#ff3fd8,#8b5bff 55%,#2ee6ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.5 Rajdhani,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Orbitron,sans-serif;margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--grad);color:#fff;font:700 18px Orbitron,sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:0 0 28px rgba(255,43,214,.45),inset 0 0 14px rgba(255,255,255,.25);text-shadow:0 1px 8px rgba(40,0,70,.6);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,43,214,.7),inset 0 0 14px rgba(255,255,255,.3)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;text-shadow:none}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:18px 0 72px;background:radial-gradient(120% 70% at 70% 0,#2a0a5a 0,#0d0630 45%,var(--bg) 80%)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.logo{min-height:44px;display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px Orbitron,sans-serif;letter-spacing:.16em}
+.logo img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 18px rgba(139,91,255,.7)}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.wm{font:900 clamp(54px,15vw,132px)/.95 Orbitron,sans-serif;letter-spacing:.06em;margin:0 0 14px -.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,43,214,.45))}
+.hero h1{font-size:clamp(22px,4.6vw,34px);font-weight:700;letter-spacing:.02em;max-width:19em;margin-bottom:18px}
+.lead{font-size:clamp(20px,2.4vw,23px);color:#d9cdf7;max-width:30em;margin-bottom:28px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.note{color:var(--mute);font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--cy);font-weight:700}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.stage{position:relative;display:grid;place-items:center;padding:20px 0}
+.stage::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,43,214,.5),rgba(139,91,255,.25) 45%,transparent 70%);filter:blur(30px);z-index:-1}
+.phone{position:relative;width:min(290px,72vw);aspect-ratio:330/714;border-radius:38px;padding:9px;background:linear-gradient(160deg,#3b2a6e,#120a33 40%,#2b1a5c);box-shadow:0 0 0 1.5px rgba(200,170,255,.35),0 40px 90px rgba(0,0,0,.6),0 0 60px rgba(139,91,255,.35)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;background:#07021a}
+.phone::after{content:"";position:absolute;top:15px;left:50%;width:70px;height:6px;margin-left:-35px;border-radius:4px;background:rgba(0,0,0,.45)}
+.float{animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(1deg)}}
+.hero .phone{transform:rotate(-3deg)}
+.hero .float{animation-name:fl2}
+@keyframes fl2{50%{transform:translateY(-12px) rotate(-1deg)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* UNIVERS */
+.univ{--t-bg:#07021a;--t-ink:#f2eaff;--t-mute:#b7aadb;--t-acc:#00e5ff;--t-acc2:#ff2bd6;--t-on:#07021a;--t-card:rgba(255,255,255,.06);--t-font:Orbitron;--t-fs:1;
+ background:var(--t-bg);color:var(--t-ink);padding:84px 0;transition:background .5s,color .4s;position:relative;overflow:hidden}
+.univ::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 80% 30%,color-mix(in srgb,var(--t-acc2) 38%,transparent),transparent 70%),radial-gradient(50% 50% at 10% 90%,color-mix(in srgb,var(--t-acc) 26%,transparent),transparent 70%);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.univ[data-t=manga]::before{background:repeating-conic-gradient(from 0deg at 78% 45%,rgba(255,212,0,.5) 0 5deg,transparent 5deg 10deg)}
+.univ[data-t=arcade]::before{background:linear-gradient(transparent 0 70%,rgba(255,77,141,.25)),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
+.univ[data-t=manga]{--t-bg:#f6f1e4;--t-ink:#14121a;--t-mute:#4a4658;--t-acc:#ff3b30;--t-acc2:#ffd400;--t-on:#fff;--t-card:#fff;--t-font:Bangers;--t-fs:1.18}
+.univ[data-t=girly]{--t-bg:#fdeefa;--t-ink:#40174f;--t-mute:#6f4a83;--t-acc:#e63393;--t-acc2:#8b7bff;--t-on:#fff;--t-card:rgba(255,255,255,.7);--t-font:Fredoka;--t-fs:1}
+.univ[data-t=galaxie]{--t-bg:#02030f;--t-ink:#e6ebff;--t-mute:#a9b2e6;--t-acc:#8c9bff;--t-acc2:#ffb86b;--t-on:#02030f;--t-card:rgba(140,155,255,.1);--t-font:Rajdhani;--t-fs:1.1}
+.univ[data-t=arcade]{--t-bg:#0a0220;--t-ink:#fff;--t-mute:#c7b8f5;--t-acc:#ffe600;--t-acc2:#ff4d8d;--t-on:#0a0220;--t-card:rgba(255,255,255,.07);--t-font:"Press Start 2P";--t-fs:.62}
+.univ h2{font:400 clamp(28px,5vw,46px)/1.15 var(--t-font),sans-serif;font-size:calc(clamp(28px,5vw,46px)*var(--t-fs));font-weight:700;margin-bottom:14px}
+.univ[data-t=neon] h2{font-weight:900}
+.univ[data-t=manga] h2,.univ[data-t=arcade] h2,.univ[data-t=girly] h2{font-weight:400}
+.univ[data-t=girly] h2{font-weight:600}
+.ug{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:center}
+.univ p.lead{color:var(--t-mute)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.tab{display:grid;justify-items:center;gap:8px;min-height:84px;padding:10px 4px;border:2px solid color-mix(in srgb,var(--t-ink) 22%,transparent);border-radius:14px;background:var(--t-card);color:var(--t-ink);font:700 16px Rajdhani,sans-serif;cursor:pointer;transition:transform .15s,border-color .2s}
+.tab i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #fff3}
+.tab[aria-checked=true]{border-color:var(--t-acc);box-shadow:0 0 0 2px var(--t-acc);transform:translateY(-3px)}
+.tab:focus-visible{outline-color:var(--t-acc2)}
+.sw-neon{background:linear-gradient(160deg,#07021a 30%,#2a0a52 60%,#ff2bd6)}
+.sw-manga{background:repeating-conic-gradient(#111 0 12deg,#f6f1e4 12deg 24deg)}
+.sw-girly{background:linear-gradient(135deg,#ffb3e1,#c3b1ff 50%,#a8f0e0)}
+.sw-galaxie{background:radial-gradient(circle at 70% 30%,#7a3fd6,#0b0a2c 55%,#01020c)}
+.sw-arcade{background:linear-gradient(#12043a 0 55%,#ffe600 55% 62%,#26086a 62%)}
+.tname{font:700 26px var(--t-font),sans-serif;font-size:calc(26px*var(--t-fs));color:var(--t-acc);margin:0 0 4px}
+.univ[data-t=manga] .tname{color:var(--t-ink);text-shadow:2px 2px 0 var(--t-acc2)}
+#tdesc{min-height:3.1em;color:var(--t-ink);max-width:27em}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.view{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--t-ink) 30%,transparent);background:transparent;color:var(--t-ink);font:700 17px Rajdhani,sans-serif;cursor:pointer}
+.view[aria-pressed=true]{background:var(--t-acc);border-color:var(--t-acc);color:var(--t-on)}
+.univ .stage::before{background:radial-gradient(circle,color-mix(in srgb,var(--t-acc) 55%,transparent),transparent 68%)}
+.univ .phone{background:linear-gradient(160deg,color-mix(in srgb,var(--t-acc) 40%,#222),#0b0820 45%,color-mix(in srgb,var(--t-acc2) 40%,#222))}
+#shot{transition:opacity .25s}
+#shot.out{opacity:0}
+
+/* SECTIONS */
+.sec{padding:84px 0}
+.sec h2{font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:.01em;max-width:16em;margin-bottom:14px}
+.sec .lead{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:28px 24px 26px;border:1.5px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(139,91,255,.14),rgba(255,255,255,.02));counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:60px;margin-bottom:16px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--grad);font:900 22px Orbitron,sans-serif;color:#fff}
+.steps h3{font-size:19px;margin-bottom:8px;letter-spacing:.02em}
+.steps p{color:var(--mute)}
+.feat{background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.f{padding:22px 20px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);border-top:3px solid var(--c,var(--pink))}
+.f.big{grid-column:span 2}
+.f svg{width:34px;height:34px;margin-bottom:12px;color:var(--c,var(--pink));filter:drop-shadow(0 0 8px currentColor)}
+.f h3{font-size:16px;margin-bottom:8px;letter-spacing:.03em}
+.f p{color:var(--mute);font-size:18px}
+.price{text-align:center}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:36px auto 0;align-items:stretch}
+.pc h3{font-size:22px;margin-bottom:12px}
+.pc{position:relative;padding:36px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(255,43,214,.18),rgba(46,230,255,.1));border:1.5px solid rgba(255,120,230,.5);box-shadow:0 0 70px rgba(139,91,255,.3)}
+.badge{display:inline-block;padding:6px 16px;margin-bottom:18px;border-radius:999px;background:var(--gold);color:#2a1a00;font:700 16px Orbitron,sans-serif}
+.amt{font:900 clamp(44px,9vw,64px)/1 Orbitron,sans-serif}
+.amt small{font:500 .28em Rajdhani,sans-serif;color:var(--mute);margin-left:6px}
+.amt s{font:500 .26em Rajdhani,sans-serif;color:var(--mute);margin-left:12px}
+.alt{margin:14px 0 22px;font-size:22px}
+.pc:not(.hot){background:rgba(255,255,255,.04);border-color:var(--line);box-shadow:none}
+.pc .amt{margin-bottom:18px}.pc .alt{margin-top:-4px}
+.alt b{color:var(--gold)}
+.list{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:0;list-style:none;color:var(--mute)}
+.join{background:radial-gradient(70% 80% at 20% 0,#2a0a5a,var(--bg) 70%)}
+.jg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:start}
+form{display:grid;gap:16px;padding:28px;border-radius:20px;border:1.5px solid var(--line);background:rgba(255,255,255,.05)}
+label{display:grid;gap:6px;font-weight:700;font-size:18px}
+input:not([type=checkbox]),select{min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#0d0630;color:var(--ink);font:500 18px Rajdhani,sans-serif}
+label.chk{display:flex;align-items:flex-start;gap:12px;font-weight:500;font-size:16px;color:var(--mute)}
+label.chk input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--vio)}
+label.chk a{color:var(--cy)}
+.err{margin:0;color:#ff7a9a;font-weight:700}
+.ok{padding:24px;border-radius:16px;background:rgba(77,255,184,.14);border:1.5px solid #4dffb8;font-weight:700;font-size:20px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:36px 0 44px;border-top:1px solid var(--line);color:var(--mute);font-size:17px}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+
+@media(max-width:900px){
+ .hg,.ug,.jg{grid-template-columns:minmax(0,1fr);gap:28px}
+ .steps,.plans{grid-template-columns:minmax(0,1fr)}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ug .stage{order:-1}
+}
+@media(max-width:520px){
+ body{font-size:18px}
+ .hero,.sec,.univ{padding-top:56px;padding-bottom:56px}.hero{padding-top:16px}
+ .fg{grid-template-columns:minmax(0,1fr)}.f.big{grid-column:auto}
+ .tabs{gap:6px}.tab{font-size:14px;padding:8px 2px}.tab i{width:28px;height:28px}
+ .btn{width:100%}nav .btn.sm{width:auto}.logo{font-size:18px}
+ .univ[data-t=arcade] .tname{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <div class="w">
+  <nav>
+   <a class="logo" href="#"><img src="img/icon.png" alt="" width="40" height="40">MYTHIK</a>
+   <a class="btn sm" href="#inscription">Liste d'attente</a>
+  </nav>
+  <div class="hg">
+   <div class="rise">
+    <p class="wm" aria-hidden="true">MYTHIK</p>
+    <h1>Vous validez les tâches. Vos enfants gagnent des étoiles et montent de niveau.</h1>
+    <p class="lead">Mythik est une appli Android pour les parents. Vous créez les missions et vous validez ; vos enfants, sans téléphone ni compte, gagnent des étoiles, montent de niveau, font évoluer leur compagnon et débloquent les récompenses que vous avez choisies.</p>
+    <div class="cta">
+     <a class="btn" href="#inscription">Rejoindre la liste d'attente</a>
+     <span class="pill">Android uniquement · bientôt sur Google Play</span>
+    </div>
+   </div>
+   <div class="stage rise" style="animation-delay:.2s">
+    <div class="phone float"><img src="img/neon-enfant.webp" width="330" height="714" alt="Écran de Mythik en thème Néon : niveau, barre d'XP, prochain objectif et liste de missions"></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="univ" id="univers" data-t="neon" aria-labelledby="uh">
+ <div class="w ug">
+  <div>
+   <h2 id="uh">Choisis ton univers</h2>
+   <p class="lead">Cinq thèmes qui changent tout : les couleurs, les polices, les animations et les sons. Vous en choisissez un pour toute l'appli ; Néon est gratuit, les quatre autres sont inclus dans Premium.</p>
+   <div class="tabs" role="radiogroup" aria-label="Thème">
+    <button class="tab" role="radio" aria-checked="true" data-t="neon"><i class="sw-neon"></i>Néon</button>
+    <button class="tab" role="radio" aria-checked="false" data-t="manga"><i class="sw-manga"></i>Manga</button>
+    <button class="tab" role="radio" aria-checked="false" data-t="girly"><i class="sw-girly"></i>Girly</button>
+    <button class="tab" role="radio" aria-checked="false" data-t="galaxie"><i class="sw-galaxie"></i>Galaxie</button>
+    <button class="tab" role="radio" aria-checked="false" data-t="arcade"><i class="sw-arcade"></i>Arcade</button>
+   </div>
+   <h3 class="tname" id="tname">Néon</h3>
+   <p id="tdesc" aria-live="polite"></p>
+   <div class="views" role="group" aria-label="Écran affiché">
+    <button class="view" data-v="enfant" aria-pressed="true">Écran principal</button>
+    <button class="view" data-v="levelup" aria-pressed="false">Level up</button>
+    <button class="view" data-v="coffre" aria-pressed="false">Coffre</button>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="phone"><img id="shot" src="img/neon-enfant.webp" width="330" height="714" alt="Écran principal de Mythik, thème Néon" loading="lazy"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="comment">
+ <div class="w">
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+   <li><h3>Vous créez les missions</h3><p>Pour chaque enfant, vous fixez les tâches et les étoiles qu'elles rapportent. Les enfants n'ont pas besoin de téléphone.</p></li>
+   <li><h3>Vous validez</h3><p>Une fois la tâche faite, vous la validez en un geste dans l'appli, sur votre téléphone.</p></li>
+   <li><h3>Ils gagnent et débloquent</h3><p>Étoiles et XP font monter de niveau et évoluer le compagnon. Les étoiles s'échangent contre les récompenses que vous avez choisies.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec feat" id="fonctions">
+ <div class="w">
+  <h2>Un jeu pour eux, un outil pour vous</h2>
+  <p class="lead">Pensé comme un jeu vidéo, avec un vrai cadre pour les parents.</p>
+  <div class="fg">
+   <article class="f big" style="--c:#ff2bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><h3>Vous gardez la main</h3><p>Vous créez les missions, vous validez, vous choisissez les récompenses. Les enfants n'ont ni téléphone ni accès à l'appli.</p></article>
+   <article class="f big" style="--c:#ffd84a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.600 5.600 6.100.7-4.500 4.200 1.200 6L12 16.500 6.600 19.500l1.200-6L3.300 9.300l6.100-.7z"/></svg><h3>Étoiles, niveaux et LEVEL UP</h3><p>Chaque mission validée rapporte des étoiles et de l'XP. Un nouveau niveau, et l'écran explose.</p></article>
+   <article class="f" style="--c:#ff8a3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M8 4l2 3M16 4l-2 3M9.500 12h.01M14.500 12h.01M10 16c1.200 1 2.800 1 4 0"/></svg><h3>Un compagnon qui évolue</h3><p>Il grandit avec les niveaux de l'enfant.</p></article>
+   <article class="f" style="--c:#2ee6ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8"/></svg><h3>Badges</h3><p>Des succès à collectionner.</p></article>
+   <article class="f" style="--c:#8b5bff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.500S10 9 12 9zm0 0c2-4 6-4 6-1.500S14 9 12 9z"/></svg><h3>Coffre à récompenses</h3><p>Les étoiles s'échangent contre ce que vous avez prévu.</p></article>
+   <article class="f" style="--c:#4dffb8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c.6-3.500 3-5 6-5s5.400 1.500 6 5M15.500 15c3 0 4.800 1.200 5.500 4"/></svg><h3>Synchro à deux parents</h3><p>Un code famille relie vos deux téléphones (Premium).</p></article>
+   <article class="f big" style="--c:#ff2bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><h3>Défis communautaires anonymes</h3><p>Facultatifs et désactivés par défaut : seul un total d'étoiles anonyme est partagé.</p></article>
+   <article class="f big" style="--c:#ffd84a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><h3>Sans publicité, sans traceur</h3><p>Aucune pub, aucun outil d'analyse. Vos données restent sur votre téléphone tant que vous ne reliez pas de famille.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec price" id="prix">
+ <div class="w">
+  <h2 style="margin-inline:auto">Gratuit pour commencer, Premium pour aller plus loin</h2>
+  <div class="plans">
+   <div class="pc">
+    <h3>Gratuit</h3>
+    <div class="amt">0 €</div>
+    <ul class="list"><li>Thème Néon</li><li>Jusqu'à 2 enfants</li><li>Étoiles, niveaux, compagnon, coffre</li></ul>
+   </div>
+   <div class="pc hot">
+    <span class="badge">Essai gratuit 7 jours</span>
+    <h3>Premium</h3>
+    <div class="amt">2,99 €<small>/ mois</small></div>
+    <p class="alt">ou <b>19,99 € par an</b></p>
+    <ul class="list"><li>Les 4 autres thèmes</li><li>Plus de 2 enfants</li><li>Synchro à deux parents</li><li>Accessoires et saisons</li></ul>
+   </div>
+  </div>
+  <p class="note" style="margin-top:18px">Paiement et résiliation via Google Play. Offre Premium à venir au lancement.</p>
+ </div>
+</section>
+
+<section class="sec join" id="inscription">
+ <div class="w jg">
+  <div>
+   <h2>Rejoins la liste d'attente</h2>
+   <p class="lead">Mythik arrive sur Android, puis sur Google Play. Laissez votre e-mail : vous serez prévenu du lancement, et vous pourrez devenir testeur.</p>
+  </div>
+  <div id="box">
+   <form id="f" novalidate>
+    <label>Votre e-mail<input id="email" type="email" required autocomplete="email" placeholder="prenom@exemple.fr"></label>
+    <label class="chk"><input id="consent" type="checkbox" required><span>J'accepte que mon e-mail soit utilisé pour me prévenir du lancement de Mythik ou me proposer de devenir testeur. Conservation jusqu'au lancement + 6 mois maximum ; désinscription à tout moment par e-mail à <a href="mailto:crazyhome-labs@proton.me">crazyhome-labs@proton.me</a>. <a href="confidentialite.html#liste-dattente">En savoir plus</a></span></label>
+    <p class="err" id="er" role="alert" hidden></p>
+    <button class="btn" type="submit">Je rejoins la liste</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer><div class="w fr"><span class="logo" style="font-size:16px"><img src="img/icon.png" alt="" width="32" height="32">MYTHIK</span><span>Appli Android en préparation · bientôt sur Google Play</span><span class="fl"><a href="cgu.html">CGU</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mailto:crazyhome-labs@proton.me">crazyhome-labs@proton.me</a></span></div></footer>
+
+<script>
+{
+const API="https://nhlhcicfdllqkmdpftqp.supabase.co/rest/v1/rpc/join_waitlist";
+const KEY="sb_publishable_nODV1g_60Mu0WZl-askykQ_EMgYrh4H"; // clé publique (anon), sans danger côté navigateur
+const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+
+/* sélecteur de thèmes */
+const T={
+ neon:["Néon","Cyberpunk : grille lumineuse, rose électrique et cyan. Les missions deviennent un terminal de hacker."],
+ manga:["Manga","Shōnen : cases, rayons et onomatopées. Le LEVEL UP éclate comme un final de combat."],
+ girly:["Girly","Holo pastel : rose, lilas et reflets nacrés. Doux, brillant, et pas bébé."],
+ galaxie:["Galaxie","Espace profond : le jeune commandant explore des constellations et vise la prochaine destination."],
+ arcade:["Arcade","Pixel rétro : néons de salle d'arcade, police 8 bits et « insert coin »."]
+};
+const alts={enfant:"Écran principal",levelup:"Écran de level up",coffre:"Coffre à récompenses"};
+let th="neon",vw="enfant";
+const sec=$("#univers"),shot=$("#shot");
+function show(){
+ const src=`img/${th}-${vw}.webp`;
+ const apply=()=>{shot.src=src;shot.alt=`${alts[vw]} de Mythik, thème ${T[th][0]}`;shot.classList.remove("out")};
+ if(reduce.matches){apply();return}
+ shot.classList.add("out");
+ const im=new Image();im.onload=im.onerror=()=>setTimeout(apply,120);im.src=src;
+}
+function setTheme(t){
+ th=t;sec.dataset.t=t;
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-checked",b.dataset.t===t));
+ $("#tname").textContent=T[t][0];$("#tdesc").textContent=T[t][1];
+ show();
+}
+document.querySelectorAll(".tab").forEach(b=>{
+ b.addEventListener("click",()=>setTheme(b.dataset.t));
+ b.addEventListener("keydown",e=>{
+  const ks=[...document.querySelectorAll(".tab")],i=ks.indexOf(b);
+  const n=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;
+  if(n){e.preventDefault();const k=ks[(i+n+ks.length)%ks.length];k.focus();setTheme(k.dataset.t)}
+ });
+});
+document.querySelectorAll(".view").forEach(b=>b.addEventListener("click",()=>{
+ vw=b.dataset.v;document.querySelectorAll(".view").forEach(x=>x.setAttribute("aria-pressed",x===b));show();
+}));
+setTheme("neon");
+/* précharge les images des autres thèmes quand la section approche */
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();for(const t in T)for(const v in alts)new Image().src=`img/${t}-${v}.webp`}},{rootMargin:"600px"}).observe(sec);
+
+/* fond du héro : grille synthwave + étoiles */
+{
+const c=$("#fx"),g=c.getContext("2d");let W,H,dpr,stars=[],run=true,vis=true,t0=0;
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H*.62,r:Math.random()*1.4+.3,p:Math.random()*6}))}
+function draw(t){
+ g.clearRect(0,0,W,H);
+ const hz=H*.64;
+ for(const s of stars){g.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));g.fillStyle="#fff";g.fillRect(s.x,s.y,s.r,s.r)}
+ g.globalAlpha=1;
+ const sun=g.createRadialGradient(W*.5,hz,0,W*.5,hz,Math.min(W,H)*.5);sun.addColorStop(0,"rgba(255,43,214,.35)");sun.addColorStop(1,"rgba(255,43,214,0)");
+ g.fillStyle=sun;g.fillRect(0,0,W,H);
+ g.lineWidth=1;g.strokeStyle="rgba(255,60,220,.5)";
+ const cx=W/2;
+ for(let i=-14;i<=14;i++){g.beginPath();g.moveTo(cx+i*8,hz);g.lineTo(cx+i*W*.16,H);g.stroke()}
+ const off=(t/2600)%1;
+ for(let i=0;i<12;i++){const k=(i+off)/12,y=hz+(H-hz)*k*k;g.globalAlpha=.15+.6*k;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ g.globalAlpha=1;
+ const fade=g.createLinearGradient(0,hz-2,0,hz+60);fade.addColorStop(0,"rgba(7,2,26,.9)");fade.addColorStop(1,"rgba(7,2,26,0)");g.fillStyle=fade;g.fillRect(0,hz-2,W,62);
+}
+function loop(t){if(!run)return;if(vis)draw(t);requestAnimationFrame(loop)}
+size();draw(0);
+addEventListener("resize",()=>{size();draw(performance.now())});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+function start(){run=!reduce.matches;if(run)requestAnimationFrame(loop);else draw(0)}
+reduce.addEventListener("change",()=>{const was=run;start()});
+start();
+}
+
+/* formulaire : liste d'attente (RPC Supabase) */
+const f=$("#f"),er=$("#er");
+const fail=m=>{er.textContent=m;er.hidden=false};
+f.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("#email").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){fail("Cette adresse e-mail ne semble pas valide. Vérifiez-la et réessayez.");$("#email").focus();return}
+ if(!$("#consent").checked){fail("Cochez la case de consentement pour vous inscrire.");$("#consent").focus();return}
+ er.hidden=true;
+ const btn=f.querySelector("button");btn.disabled=true;
+ let res;
+ try{
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},body:JSON.stringify({p_email:email,p_consent:true,p_source:"site"})});
+  if(!r.ok)throw 0;
+  res=await r.json();
+ }catch(_){btn.disabled=false;fail("L'envoi a échoué. Réessayez dans un instant.");return}
+ if(res!=="ok"&&res!=="dup"){btn.disabled=false;fail("L'envoi a échoué. Réessayez dans un instant.");return}
+ const d=document.createElement("div");d.className="ok";d.setAttribute("role","status");
+ d.textContent=res==="dup"?"Vous êtes déjà inscrit(e) : rien à faire de plus. On vous prévient au lancement.":"Merci ! Vous êtes sur la liste. On vous prévient au lancement.";
+ $("#box").replaceChildren(d);
+});
+}
+</script>
+</body>
+</html>
